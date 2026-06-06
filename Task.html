@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="task.css">
+    <title>My Task</title>
+</head>
+
+<body>
+    <div id="main">
+        <h2>Tasks to Do</h2>
+
+        <div id="inputbox">
+            <input type="text" id="inputtask" placeholder="type your task.....">
+            <button onclick="add()">Add</button>
+        </div>
+        <ul id="tasklist"></ul>
+
+    </div>
+
+    <script>
+        inputtask = document.getElementById('inputtask');
+        tasklist = document.getElementById('tasklist');
+
+        function add() {
+            if (inputtask.value != "") {
+                let li = document.createElement('li');
+                li.innerHTML = inputtask.value + "<button onclick=remove(this)>X</button>";
+                tasklist.appendChild(li);
+                inputtask.value = "";
+            }
+        }
+        function remove(elem) {
+            elem.parentElement.remove();
+        }
+    </script>
+
+</body>
+
+</html>
